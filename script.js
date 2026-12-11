@@ -6,6 +6,22 @@
 // Sen espazos, + nin guións. Exemplo: 34600111222
 const whatsappNumber = "34644827820";
 
+// REDES SOCIAIS: pega aquí a ligazón completa do perfil.
+// Exemplo: "https://www.instagram.com/o_teu_usuario/"
+// Se queda baleiro, o botón non se mostra. Para engadir outra rede,
+// ponlle un enlace con data-social="nome" no HTML e engade o nome aquí.
+const socialLinks = {
+    instagram: "https://www.instagram.com/meldeirmans/"
+};
+
+document.querySelectorAll("[data-social]").forEach(link => {
+    const url = socialLinks[link.dataset.social];
+    if (url) {
+        link.href = url;
+        link.hidden = false;
+    }
+});
+
 // CATÁLOGO: aquí se cambian nomes, prezos, fotos e descricións.
 // Fotos: están no repositorio de GitHub. Cambia aquí o campo "image" de cada produto.
 const BASE = "https://meldeirmans.github.io/";
